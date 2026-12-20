@@ -1,0 +1,101 @@
+{
+  "title": "B2B Buying Signals Fusion & Change Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Workflow Mode",
+      "type": "string",
+      "editor": "select",
+      "description": "Use 'account_list' (recommended) to enrich & score target domains across 3-layer tech stack, 7-ATS hiring, and SEC funding, or 'funded_startup_discovery' to auto-pull recent SEC Form D startups, resolve domains, and enrich them.",
+      "enum": ["account_list", "funded_startup_discovery"],
+      "enumTitles": [
+        "Account List Intent Radar (Enrich your target domains — Recommended)",
+        "Freshly Funded Startup Discovery (SEC Form D -> Domain Resolution -> Stack & Hiring)"
+      ],
+      "default": "account_list"
+    },
+    "domains": {
+      "title": "Target Account Domains (for 'account_list' mode)",
+      "type": "array",
+      "description": "Company domains or URLs to enrich (e.g. 'linear.app', 'clay.com', 'stripe.com'). Ignored in 'funded_startup_discovery' mode.",
+      "editor": "stringList",
+      "prefill": ["linear.app", "clay.com", "stripe.com"]
+    },
+    "checkSecFunding": {
+      "title": "Cross-Check SEC Form D Funding History (for 'account_list' mode)",
+      "type": "boolean",
+      "description": "Search official SEC EDGAR Form D records for recent funding raises matching each target company.",
+      "default": true
+    },
+    "daysBack": {
+      "title": "SEC Lookback Window in Days (for 'funded_startup_discovery' mode)",
+      "type": "integer",
+      "description": "How many recent days of SEC Form D startup filings to scan (1-180).",
+      "default": 7,
+      "minimum": 1,
+      "maximum": 180
+    },
+    "maxAccounts": {
+      "title": "Max Accounts / Startups to Process",
+      "type": "integer",
+      "description": "Maximum number of unique accounts or verified funded startups to enrich and bill (1-250).",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 250
+    },
+    "industryFilter": {
+      "title": "SEC Industry Filter (Optional, discovery mode)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional SEC Industry Group substring (e.g. 'Technology', 'Biotechnology', 'Health').",
+      "default": ""
+    },
+    "stateFilter": {
+      "title": "US State Filter (Optional, discovery mode)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional 2-letter US state code (e.g. 'CA', 'NY', 'TX').",
+      "default": ""
+    },
+    "trackChanges": {
+      "title": "Enable Persistent Weekly Change Tracking (Diff Alerts)",
+      "type": "boolean",
+      "description": "Tracks added/removed 3-layer stack tools, hiring velocity deltas, new exec hires, and score shifts in a Named KV Store (with 2-run hysteresis).",
+      "default": false
+    },
+    "stateStoreName": {
+      "title": "Change Tracking KV Store Name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Persistent Apify Key-Value Store name for Diff baselines.",
+      "default": "b2b-fusion-state"
+    },
+    "onlyOutputChanges": {
+      "title": "Output Changed Accounts Only",
+      "type": "boolean",
+      "description": "When Change Tracking is ON, emit only changed accounts (plus initial baselines on first run).",
+      "default": false
+    },
+    "outputProfile": {
+      "title": "Output Profile (Standard vs Compact for AI Agents)",
+      "type": "string",
+      "editor": "select",
+      "description": "Use 'standard' for full Clay/CRM columns or 'compact' (~60% smaller) for AI agents / MCP.",
+      "enum": ["standard", "compact"],
+      "enumTitles": [
+        "Standard (Full 3-layer fusion + evidence — Best for Clay/n8n)",
+        "Compact (High-signal intent card — Best for AI Agents / MCP)"
+      ],
+      "default": "standard"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Accounts",
+      "type": "integer",
+      "description": "Parallel account workers (1-10).",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 10
+    }
+  }
+}

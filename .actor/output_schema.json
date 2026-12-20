@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "B2B Buying Signals Fusion Output",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Fused B2B Account Intent Profiles",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

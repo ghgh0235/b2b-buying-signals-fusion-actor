@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "B2B Account Intent Radar",
+      "transformation": {
+        "fields": [
+          "account_name",
+          "domain",
+          "lead_grade",
+          "composite_intent_score",
+          "compound_triggers_summary",
+          "why_now_summary",
+          "funding_amount_sold_usd",
+          "funding_filing_date",
+          "ats_provider",
+          "total_open_roles",
+          "executive_roles",
+          "unified_tech_count",
+          "unified_tech_summary",
+          "email_provider",
+          "security_score",
+          "evidence_summary",
+          "change_status",
+          "diff_summary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "account_name": { "label": "Account", "format": "text" },
+          "domain": { "label": "Domain", "format": "text" },
+          "lead_grade": { "label": "Grade", "format": "text" },
+          "composite_intent_score": { "label": "Intent Score", "format": "number" },
+          "compound_triggers_summary": { "label": "Compound Triggers", "format": "text" },
+          "why_now_summary": { "label": "Why Now (Verified Facts)", "format": "text" },
+          "funding_amount_sold_usd": { "label": "Raised ($)", "format": "number" },
+          "funding_filing_date": { "label": "Form D Date", "format": "text" },
+          "ats_provider": { "label": "ATS", "format": "text" },
+          "total_open_roles": { "label": "Open Roles", "format": "number" },
+          "executive_roles": { "label": "Exec Roles", "format": "number" },
+          "unified_tech_count": { "label": "Stack #", "format": "number" },
+          "unified_tech_summary": { "label": "3-Layer Tech Stack", "format": "text" },
+          "email_provider": { "label": "Email MX", "format": "text" },
+          "security_score": { "label": "Sec Score", "format": "number" },
+          "evidence_summary": { "label": "Evidence Proof", "format": "text" },
+          "change_status": { "label": "Diff Status", "format": "text" },
+          "diff_summary": { "label": "Weekly Changes", "format": "text" }
+        }
+      }
+    }
+  }
+}

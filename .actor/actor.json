@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-buying-signals-fusion",
+  "title": "B2B Buying Signals Fusion & Monitor (Funding + Hiring + Stack)",
+  "description": "All-in-one B2B account intent radar: fuses 3-layer tech stack (HTML + DNS Hidden SaaS + ATS JD backend/AI), SEC Form D funding history, verified domain resolution, transparent A+-C Lead Grade, factual why-now evidence, and weekly Diff alerts. Built for Clay, n8n & MCP.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
